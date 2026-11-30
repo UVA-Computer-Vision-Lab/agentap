@@ -1,5 +1,5 @@
 <div align="center">
-<h1>Tracking Any Point with Agentic Visual Reasoning</h1>
+<img src=".github/assets/title.png" alt="Tracking Any Point with Agentic Visual Reasoning" width="100%">
 
 <p>
   <a href="https://xuweiyichen.github.io/">Xuweiyi Chen</a><sup>*‡<img src=".github/assets/uva.svg" alt="University of Virginia" height="11"></sup> &nbsp;·&nbsp; <a href="https://yaojin17.github.io/">Jin Yao</a><sup>*<img src=".github/assets/uva.svg" alt="University of Virginia" height="11"></sup> &nbsp;·&nbsp; <a href="https://linzhanmou.com/">Linzhan Mou</a><sup>*<img src=".github/assets/princeton.svg" alt="Princeton University" height="9"></sup> &nbsp;·&nbsp; Lei Gong<sup>*<img src=".github/assets/uva.svg" alt="University of Virginia" height="11"></sup> <br>
