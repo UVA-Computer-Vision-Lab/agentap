@@ -14,7 +14,7 @@
 <p>
   <a href="https://agentap.cs.virginia.edu/"><strong>Project Page</strong></a>
   &nbsp;·&nbsp;
-  <a title="Coming soon"><strong>Paper</strong></a>
+  <a href="https://arxiv.org/abs/2611.34943"><strong>Paper</strong></a>
   &nbsp;·&nbsp;
   <a href="https://huggingface.co/datasets/uva-cv-lab/TrackingBench"><strong>TrackingBench</strong></a>
   &nbsp;·&nbsp;
@@ -30,7 +30,8 @@
 
 ## Updates
 
-- **2026-12-03:** the code is released: the TrackingBench evaluation framework and the AgenTAP agent. The paper is coming soon.
+- **2026-12-04:** the [paper](https://arxiv.org/abs/2611.34943) is on arXiv.
+- **2026-12-03:** the code is released: the TrackingBench evaluation framework and the AgenTAP agent.
 
 ## Overview
 
