@@ -80,10 +80,11 @@ and the full-video protocol.
 ## Citation
 
 ```bibtex
-@misc{chen2026tracking,
-  title  = {Tracking Any Point with Agentic Visual Reasoning},
-  author = {Chen, Xuweiyi and Yao, Jin and Mou, Linzhan and Gong, Lei and Liu, Di and Zhang, Cheng and Ma, Ziqiao and Xu, Sihan and Harley, Adam W. and Qian, Shengyi and Cheng, Zezhou},
-  year   = {2026},
+@article{chen2026tracking,
+  title   = {Tracking Any Point with Agentic Visual Reasoning},
+  author  = {Chen, Xuweiyi and Yao, Jin and Mou, Linzhan and Gong, Lei and Liu, Di and Zhang, Cheng and Ma, Ziqiao and Xu, Sihan and Harley, Adam W. and Qian, Shengyi and Cheng, Zezhou},
+  journal = {arXiv preprint arXiv:2611.34943},
+  year    = {2026}
 }
 ```
 
