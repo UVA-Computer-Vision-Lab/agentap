@@ -1,0 +1,11 @@
+# Template for another model behind an OpenAI Responses endpoint, run by Codex. For a vLLM server on this host, set
+# base_url to http://127.0.0.1:<port>/v1 and api_key_env to null (start vLLM with tool calling and the model's
+# reasoning parser on).
+agent: codex
+model: my-model
+base_url: https://api.example.com/v1
+api_key_env: MY_API_KEY
+reasoning_effort: high
+codex_version: 0.160.1
+timeout_s: 600
+max_model_requests: 40

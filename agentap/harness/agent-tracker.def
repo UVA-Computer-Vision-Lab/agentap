@@ -1,0 +1,17 @@
+# Apptainer image for the agent sessions (harness/sandbox.py): Python 3.11 with Pillow, NumPy and OpenCV for zoom.py
+# and inside.py. The agents' CLIs are not inside: each session binds the host's pinned Codex release at /opt/codex or
+# Claude Code's binary at /opt/claude, read-only.
+Bootstrap: docker
+From: python:3.11-slim
+
+%post
+    export TMPDIR=/tmp
+    pip install --no-cache-dir pillow==10.4.0 numpy==1.26.4 opencv-python-headless==4.10.0.84
+    mkdir -p /opt/codex /opt/codex-home /opt/claude /opt/work /opt/harness /run/broker
+    chmod 1777 /opt/codex-home /opt/work
+
+%environment
+    export LANG=C.UTF-8
+
+%labels
+    purpose agent-harness agent sandbox (Python 3.11 + Pillow + NumPy + OpenCV)

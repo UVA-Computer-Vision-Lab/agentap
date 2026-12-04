@@ -1,0 +1,16 @@
+# Inkling 2 Mini as a Claude Code agent on a local vLLM server, with the paper's settings: effort high, 600 s and at
+# most 40 model requests per session, Claude Code 2.1.263. The inkling2 quantization needs a GPU of compute
+# capability 9.0 or newer (H100, B200) and a vLLM build that has Inkling2LoopForConditionalGeneration. Serve it first:
+#
+#   vllm serve thinkingmachines/Inkling-2-Mini --revision 7a67ae2314b44ef05c87fd1d4d311c58aaeb18f6 --port 8033 \
+#     --served-model-name thinkingmachines/Inkling-2-Mini --max-model-len 131072 --max-num-seqs 32 \
+#     --gpu-memory-utilization 0.90 --limit-mm-per-prompt '{"image": 24}' \
+#     --reasoning-parser inkling --enable-auto-tool-choice --tool-call-parser inkling
+agent: claude_code
+model: thinkingmachines/Inkling-2-Mini
+base_url: http://127.0.0.1:8033
+api_key_env: null
+effort: high
+claude_version: 2.1.263
+timeout_s: 600
+max_model_requests: 40

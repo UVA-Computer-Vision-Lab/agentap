@@ -1,0 +1,12 @@
+# Template for another model behind an Anthropic Messages endpoint, run by Claude Code. `auth: bearer` sends the key
+# as a Bearer token (most endpoints other than Anthropic's own); for a vLLM server on this host, set base_url to
+# http://127.0.0.1:<port> and api_key_env to null.
+agent: claude_code
+model: my-model
+base_url: https://api.example.com
+api_key_env: MY_API_KEY
+auth: bearer
+effort: high
+claude_version: 2.1.263
+timeout_s: 600
+max_model_requests: 40

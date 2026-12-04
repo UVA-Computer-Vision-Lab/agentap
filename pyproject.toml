@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentap"
+version = "0.1.0"
+description = "TrackingBench and AgenTAP: point correspondence by agentic visual reasoning"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+dependencies = ["numpy", "pillow", "pyyaml", "requests", "huggingface_hub"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.scripts]
+trackingbench = "trackingbench.cli:main"
+agentap = "agentap.cli:main"
+
+[project.urls]
+"Project page" = "https://agentap.cs.virginia.edu/"
+Dataset = "https://huggingface.co/datasets/uva-cv-lab/TrackingBench"
+
+[tool.setuptools.packages.find]
+include = ["trackingbench*", "agentap*"]
+
+[tool.setuptools.package-data]
+agentap = ["harness/*.md", "harness/*.json", "harness/*.def", "harness/*.sh"]

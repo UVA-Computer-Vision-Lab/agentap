@@ -1,0 +1,15 @@
+# Qwen3.8-27B (FP8), Direct protocol, with thinking at its highest level (xhigh), 0-1000 coordinates, on a local
+# vLLM server. The paper's Direct row used thinking off: set `enable_thinking: false` to rerun it.
+# Serve it first, on one GPU with at least 38 GB free:
+#   vllm serve Qwen/Qwen3.8-27B-FP8 --served-model-name qwen3.8-27b-fp8 --port 8017 \
+#     --max-model-len 65536 --max-num-seqs 32 --gpu-memory-utilization 0.90 --limit-mm-per-prompt '{"image": 9}' \
+#     --dtype bfloat16 --reasoning-parser qwen3 --mm-processor-kwargs '{"min_pixels": 65536, "max_pixels": 4194304}'
+model: qwen3.8-27b-fp8
+call: chat_completions
+base_url: http://127.0.0.1:8017/v1
+convention: norm1000
+timeout: 3600
+params:
+  max_tokens: 32768
+  temperature: 0.0
+  chat_template_kwargs: {enable_thinking: true, reasoning_effort: xhigh}

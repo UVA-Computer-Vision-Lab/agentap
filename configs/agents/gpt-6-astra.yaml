@@ -1,0 +1,14 @@
+# GPT-6 Astra as a Codex agent, with the paper's settings: reasoning effort high, 600 s and at most 40 model requests
+# per session. Its AgenTAP runs in the paper used an earlier run of the candidates, named below.
+#   agentap run --agent configs/agents/gpt-6-astra.yaml --protocol agentap --out runs/gpt-6-astra-agentap
+agent: codex
+model: gpt-6-astra
+base_url: https://api.openai.com/v1
+api_key_env: OPENAI_API_KEY
+reasoning_effort: high
+codex_version: 0.160.1
+timeout_s: 600
+max_model_requests: 40
+candidates:
+  romav2: two_images/gpt-6-astra/romav2.jsonl
+  alltracker: two_images/gpt-6-astra/alltracker.jsonl

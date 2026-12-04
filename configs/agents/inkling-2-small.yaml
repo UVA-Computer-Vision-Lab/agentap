@@ -1,0 +1,11 @@
+# Inkling 2 Small as a Claude Code agent through Tinker's Anthropic-compatible endpoint, with the paper's settings:
+# effort high, 600 s and at most 40 model requests per session, Claude Code 2.1.263.
+agent: claude_code
+model: thinkingmachines/Inkling-2-Small
+base_url: https://tinker.thinkingmachines.dev/services/tinker-prod/anthropic/api
+api_key_env: TINKER_API_KEY
+auth: bearer
+effort: high
+claude_version: 2.1.263
+timeout_s: 600
+max_model_requests: 40

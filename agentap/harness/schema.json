@@ -1,0 +1,21 @@
+{
+  "type": "object",
+  "properties": {
+    "targets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {"type": "string"},
+          "x": {"type": ["number", "null"]},
+          "y": {"type": ["number", "null"]},
+          "occluded": {"type": "boolean"}
+        },
+        "required": ["id", "x", "y", "occluded"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["targets"],
+  "additionalProperties": false
+}

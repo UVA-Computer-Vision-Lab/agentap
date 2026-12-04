@@ -1,0 +1,10 @@
+# GPT-6.1 Sol as a Codex agent, with the paper's settings: reasoning effort high, 600 s and at most 40 model requests
+# per session.
+agent: codex
+model: gpt-6.1-sol
+base_url: https://api.openai.com/v1
+api_key_env: OPENAI_API_KEY
+reasoning_effort: high
+codex_version: 0.160.1
+timeout_s: 600
+max_model_requests: 40

@@ -1,0 +1,12 @@
+# GPT-6 Astra, Direct protocol, at reasoning effort xhigh, images at native resolution.
+# The paper's Direct row used the provider's default effort: remove `reasoning_effort` to rerun it.
+model: gpt-6-astra
+call: chat_completions
+base_url: https://api.openai.com/v1
+api_key_env: OPENAI_API_KEY
+convention: pixels
+detail: original
+timeout: 3600
+params:
+  reasoning_effort: xhigh
+  max_completion_tokens: 128000

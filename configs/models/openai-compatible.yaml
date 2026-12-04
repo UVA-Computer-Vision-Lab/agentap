@@ -1,0 +1,12 @@
+# A template for any other model behind an OpenAI-compatible endpoint (a hosted API, vLLM, SGLang).
+# `call`: chat_completions or responses. `convention`: pixels, or norm1000 for models that point on a 0-1000 grid.
+# `api_key_env` names the environment variable that holds the key (leave it out for a local server).
+model: your-model-name
+call: chat_completions
+base_url: http://127.0.0.1:8000/v1
+api_key_env: null
+convention: pixels
+timeout: 3600
+params:
+  max_tokens: 2000
+  temperature: 0.0

@@ -1,0 +1,15 @@
+# Gemma-4-31B-it (FP8), Direct protocol, with thinking on (Gemma 4 has no effort levels), 0-1000 coordinates, the
+# largest image budget, on a local vLLM server. The paper's Direct row used thinking off: set `enable_thinking: false`
+# to rerun it. Serve it first, on one GPU with at least 38 GB free:
+#   vllm serve RedHatAI/gemma-4-31B-it-FP8-dynamic --served-model-name gemma-4-31b-fp8 --port 8026 \
+#     --max-model-len 65536 --max-num-seqs 32 --gpu-memory-utilization 0.90 --limit-mm-per-prompt '{"image": 9}' \
+#     --dtype bfloat16 --reasoning-parser gemma4 --mm-processor-kwargs '{"max_soft_tokens": 1120}'
+model: gemma-4-31b-fp8
+call: chat_completions
+base_url: http://127.0.0.1:8026/v1
+convention: norm1000
+timeout: 3600
+params:
+  max_tokens: 32768
+  temperature: 0.0
+  chat_template_kwargs: {enable_thinking: true}
