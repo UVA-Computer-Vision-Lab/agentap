@@ -18,11 +18,11 @@
   &nbsp;·&nbsp;
   <a href="https://huggingface.co/datasets/uva-cv-lab/TrackingBench"><strong>TrackingBench</strong></a>
   &nbsp;·&nbsp;
-  <a href="https://huggingface.co/datasets/uva-cv-lab/EgoTAP-4D"><strong>EgoTAP-4D</strong></a>
+  <a href="https://agentap.cs.virginia.edu/leaderboard/"><strong>Leaderboard</strong></a>
+  &nbsp;·&nbsp;
+  <a href="https://huggingface.co/datasets/uva-cv-lab/EgoTAP-4D"><strong>EgoTAP-4D Dataset</strong></a>
   &nbsp;·&nbsp;
   <a href="https://agentap.cs.virginia.edu/demo/"><strong>Demo</strong></a>
-  &nbsp;·&nbsp;
-  <a href="https://agentap.cs.virginia.edu/leaderboard/"><strong>Leaderboard</strong></a>
 </p>
 
 <img src=".github/assets/earth.gif" alt="Four points on the Americas as the Earth turns: AllTracker (middle) keeps them on the edge while they are hidden and then loses them; AgenTAP (right) calls them hidden and finds them again" width="100%">
@@ -30,21 +30,15 @@
 
 ## Updates
 
-- **2026-12-04:** the [paper](https://arxiv.org/abs/2611.34943) is on arXiv.
-- **2026-12-03:** the code is released: the TrackingBench evaluation framework and the AgenTAP agent.
+- **[2026-12-04]** Our [paper](https://arxiv.org/abs/2611.34943) is live on arXiv. 📄
+- **[2026-12-03]** The [TrackingBench dataset](https://huggingface.co/datasets/uva-cv-lab/TrackingBench) and its [evaluation framework](trackingbench/) are released. 🚀
+- **[2026-12-03]** The [AgenTAP agent](agentap/) and its [expert candidates](https://huggingface.co/datasets/uva-cv-lab/AgenTAP-candidates) are released. 🚀
 
 ## Overview
 
-A general-purpose vision-language model (VLM) can surpass expert vision models in point localization and visibility prediction through agentic visual reasoning, without correspondence-specific fine-tuning. We introduce **AgenTAP**, an agent that directly predicts point coordinates and visibility and actively checks its own answers. Starting from its own estimate, the VLM autonomously chooses what to inspect and uses the resulting evidence to verify point identity and refine its predictions.
+**AgenTAP** is a VLM agent that predicts where a point is and whether it is visible, then checks its own answer with an image tool, without correspondence-specific fine-tuning. **TrackingBench** evaluates it on 2,000 point-correspondence queries from 272 real videos. **EgoTAP-4D** is a dataset of 3D point trajectories in long egocentric videos, built with AgenTAP.
 
-![TrackingBench queries from six domains, played from the reference frame to the target frame with the ground-truth track](assets/tracks.gif)
-
-## Release
-
-- [x] [TrackingBench dataset](https://huggingface.co/datasets/uva-cv-lab/TrackingBench) on Hugging Face
-- [x] [TrackingBench evaluation framework](trackingbench/)
-- [x] [AgenTAP agent](agentap/), with the [expert candidates](https://huggingface.co/datasets/uva-cv-lab/AgenTAP-candidates)
-- [ ] EgoTAP-4D construction pipeline
+![TrackingBench results: average Jaccard of 22 VLMs asked directly, their average Jaccard against occlusion accuracy, and the gain of each model with AgenTAP over the best expert vision model](assets/trackingbench.gif)
 
 ## Getting started
 
@@ -55,8 +49,12 @@ pip install -e .
 
 trackingbench download
 export OPENAI_API_KEY=...
-trackingbench run --model configs/models/gpt-6-astra.yaml --out runs/gpt-6-astra
+trackingbench run --model configs/models/gpt-6-astra.yaml --out runs/gpt-6-astra --skip-missing-images
 ```
+
+The images of three TAPVid-3D sources cannot be redistributed, so 595 of the 2,000 queries ship without them.
+`--skip-missing-images` runs the other queries and scores those 595 as unanswered. For full results, build the images
+first and drop the flag.
 
 To score the output of your own method:
 
@@ -72,7 +70,7 @@ To run the agent, with the expert candidates (`agentap`) or with the image tool 
 ```bash
 agentap download                   # the expert candidates
 bash agentap/harness/build_sif.sh  # the agent's container (needs Apptainer)
-agentap run --agent configs/agents/gpt-6-astra.yaml --protocol agentap --out runs/gpt-6-astra-agentap
+agentap run --agent configs/agents/gpt-6-astra.yaml --protocol agentap --out runs/gpt-6-astra-agentap --skip-missing-images
 ```
 
 [agentap/README.md](agentap/README.md) covers the agent CLIs it needs (Codex, Claude Code), the configs, the sandbox
